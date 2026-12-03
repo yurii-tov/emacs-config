@@ -929,6 +929,10 @@
     "S-SPC" 'scroll-down-command))
 
 
+(with-eval-after-load 'wdired
+  (keymap-set wdired-mode-map "RET" 'wdired-finish-edit))
+
+
 ;; Archiver
 
 
