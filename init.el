@@ -1988,8 +1988,9 @@ NAME is used as the buffer name \"*tunnel:NAME*\".
 \"-L 8080:localhost:80 user@host\".
 Interactively, reads the args in a form of \"<NAME> <ARGS>\"
 The tunnel reconnects every 5 seconds if dropped, and exits on success."
-  (interactive (let* ((xs (split-string (read-string (format "Run tunnel: " )
-                                                     nil 'ssh-tunnels)))
+  (interactive (let* ((xs (thread-first "Run tunnel: "
+                                        (read-string nil 'ssh-tunnels)
+                                        split-string))
                       (name (car xs))
                       (args (string-join (cdr xs) " ")))
                  (list name args)))
