@@ -1983,11 +1983,14 @@ Optionally, formats the buffer with COMMAND (if provided)"
 NAME is used as the buffer name \"*tunnel:NAME*\".
 ARGS is the argument string for ssh(1), e.g.
 \"-L 8080:localhost:80 user@host\".
-Interactively, reads the args in a form of \"NAME ARGS\"
+Interactively, accepts the parameters in form of \"NAME ARGS\" or just \"ARGS\"
 The tunnel reconnects every 5 seconds if dropped, and exits on success."
   (interactive (let* ((xs (thread-first "Run tunnel: "
                                         (read-string nil 'ssh-tunnels)
                                         split-string))
+                      (xs (if (string-prefix-p "-" (car xs))
+                              (cons (car (last xs)) xs)
+                            xs))
                       (name (car xs))
                       (args (string-join (cdr xs) " ")))
                  (list name args)))
