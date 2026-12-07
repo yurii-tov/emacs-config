@@ -1734,7 +1734,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (add-hook 'comint-output-filter-functions 'comint-truncate-buffer)
 
 
-;; Persistent history
+;; History
 
 
 (defun comint-save-history ()
@@ -1792,9 +1792,6 @@ Optionally, formats the buffer with COMMAND (if provided)"
 
 
 (add-hook 'kill-emacs-hook 'comint-save-history-all)
-
-
-;; History browsing
 
 
 (defun comint-browse-command-history ()
