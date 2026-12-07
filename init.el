@@ -1984,9 +1984,9 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (defun ssh-tunnel (name args)
   "Start SSH tunnel.
 NAME is used as the buffer name \"*tunnel:NAME*\".
-<ARGS> is the argument string for ssh(1), e.g.
+ARGS is the argument string for ssh(1), e.g.
 \"-L 8080:localhost:80 user@host\".
-Interactively, reads the args in a form of \"<NAME> <ARGS>\"
+Interactively, reads the args in a form of \"NAME ARGS\"
 The tunnel reconnects every 5 seconds if dropped, and exits on success."
   (interactive (let* ((xs (thread-first "Run tunnel: "
                                         (read-string nil 'ssh-tunnels)
