@@ -1981,25 +1981,23 @@ Optionally, formats the buffer with COMMAND (if provided)"
     (shell (shell-buffer-name))))
 
 
-(setq ssh-tunnels '((proxy . "-NvD localhost:9999 proxy")
-                    (hermes-dashboard . "-NvL localhost:9119:localhost:9119 hermes")))
-
-
-(defun ssh-tunnel (name tunnel)
-  "Start SSH tunnel NAME using TUNNEL.
-NAME is used as the buffer name \"*tunnel:NAME*\" and should match a
-key in `ssh-tunnels'.  TUNNEL is the argument string for ssh(1), e.g.
+(defun ssh-tunnel (name args)
+  "Start SSH tunnel.
+NAME is used as the buffer name \"*tunnel:NAME*\".
+<ARGS> is the argument string for ssh(1), e.g.
 \"-L 8080:localhost:80 user@host\".
-
+Interactively, reads the args in a form of \"<NAME> <ARGS>\"
 The tunnel reconnects every 5 seconds if dropped, and exits on success."
-  (interactive (let* ((name (completing-read "Run tunnel: " ssh-tunnels))
-                      (tunnel (alist-get (intern name) ssh-tunnels)))
-                 (list name tunnel)))
+  (interactive (let* ((xs (split-string (read-string (format "Run tunnel: " )
+                                                     nil 'ssh-tunnels)))
+                      (name (car xs))
+                      (args (string-join (cdr xs) " ")))
+                 (list name args)))
   (let ((default-directory "~"))
     (async-shell-command (format "while :; do ssh -o ServerAliveInterval=180 %s && exit 0 || sleep 5s; done"
-                                 tunnel)
+                                 args)
                          (format "*tunnel:%s*" name))
-    (message "Running tunnel: %s" tunnel)))
+    (message "Running tunnel: %s" args)))
 
 
 ;; Web browser
