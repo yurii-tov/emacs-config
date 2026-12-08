@@ -1720,8 +1720,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
 ;; ======
 
 
-(setq system-uses-terminfo t
-      comint-pager "cat"
+(setq comint-pager "cat"
       comint-scroll-show-maximum-output nil
       comint-buffer-maximum-size (expt 2 13)
       comint-completion-addsuffix nil
@@ -1730,6 +1729,10 @@ Optionally, formats the buffer with COMMAND (if provided)"
       comint-input-ring-separator "
 
 ")
+
+
+(when (eq system-type 'windows-nt)
+  (setq system-uses-terminfo t))
 
 
 (add-hook 'comint-output-filter-functions 'comint-truncate-buffer)
