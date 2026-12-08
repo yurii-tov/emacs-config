@@ -2658,7 +2658,7 @@ Example input:
   (define-keymap :keymap vc-dir-git-mode-map
     "k" 'vc-delete-branch
     "r" 'vc-reset
-    "R" (lambda () (interactive) (vc-reset "--soft" "Squash" t))
+    "R" (lambda () (interactive) (vc-reset "--soft" "Soft reset" t))
     "h" (lambda () (interactive) (vc-reset "--hard" "Hard reset"))))
 
 
