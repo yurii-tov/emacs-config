@@ -2131,6 +2131,14 @@ The tunnel reconnects every 5 seconds if dropped, and exits on success."
         Man-notify-method 'pushy))
 
 
+(advice-add 'Man-fontify-manpage
+            :before
+            (lambda ()
+              "Interpret OSC escape sequences"
+              (require 'ansi-osc)
+              (ansi-osc-filter-region (point-min) (point-max))))
+
+
 ;; ePub reader
 ;; ===========
 
