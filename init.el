@@ -1839,16 +1839,6 @@ Optionally, formats the buffer with COMMAND (if provided)"
     "M-r" 'comint-browse-command-history))
 
 
-;; Completion
-
-
-(add-hook 'comint-mode-hook
-          (lambda ()
-            (setq-local
-             company-backends '((company-capf company-dabbrev :separate))
-             company-transformers '(delete-consecutive-dups))))
-
-
 ;; Shell
 ;; =====
 
