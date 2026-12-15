@@ -1064,7 +1064,7 @@
 ;; =======
 
 
-(setq ripgrep-arguments '("-uu"))
+(defvar ripgrep-arguments '("-uu"))
 
 
 (when (executable-find "rg")
