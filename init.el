@@ -1557,24 +1557,10 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (yas-global-mode 1)
 
 
-(define-keymap :keymap yas-keymap
-  "M-j" 'yas-next-field
-  "C-j" 'yas-prev-field)
-
-
 ;; Company
 
 
 (global-company-mode)
-
-
-(company-tng-mode)
-
-
-(advice-remove #'eglot--snippet-expansion-fn #'ignore)
-
-
-(eldoc-add-command 'company-smart-complete)
 
 
 (setq company-tooltip-offset-display 'lines
@@ -1585,60 +1571,8 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-dabbrev-downcase nil
       company-dabbrev-ignore-case nil
       company-backends '(company-capf
-                         company-files
                          company-dabbrev-code
                          company-dabbrev))
-
-
-(advice-add 'completion-at-point
-            :around
-            (lambda (f)
-              "Use Company for explicit completion"
-              (if (minibufferp)
-                  (funcall f)
-                (company-complete-common))))
-
-
-(advice-add 'company-select-next
-            :around
-            (lambda (f &rest args)
-              "If a complete Yasnippet has been typed,
- or if sole candidate present, confirms the selection right away"
-              (cond (company-selection (apply f args))
-                    ((yas-expand) (company-abort))
-                    ((null (cdr company-candidates))
-                     (company-select-first)
-                     (company-complete))
-                    (t (apply f args)))))
-
-
-(defun company-smart-complete ()
-  "Does special action in some contexts.
-- Proceeds to deeper level in FS-like hierarchies
-- Triggers snippet expansion without extra edits"
-  (interactive)
-  (cond ((and company-selection
-              (string-suffix-p "/" (nth company-selection
-                                        company-candidates)))
-         (company-complete-selection)
-         (company-manual-begin))
-        ((and company-selection
-              (memq (company-call-backend 'kind (nth company-selection
-                                                     company-candidates))
-                    '(snippet method)))
-         (company-complete))
-        (t (when company-selection
-             (company-complete))
-           (call-interactively 'self-insert-command))))
-
-
-(dolist (x (list company-active-map
-                 company-search-map))
-  (define-keymap :keymap x
-    "SPC" 'company-smart-complete
-    "M-n" nil "M-p" nil)
-  (dotimes (n 10)
-    (keymap-unset x (format "M-%d" n))))
 
 
 ;; Shell commands
