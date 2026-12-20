@@ -1568,18 +1568,26 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-dabbrev-code-everywhere t
       company-dabbrev-downcase nil
       company-dabbrev-ignore-case nil
+      company-require-match nil
+      company-selection-default nil
       company-backends '(company-capf
                          company-dabbrev-code
-                         company-dabbrev))
+                         company-dabbrev)
+      company-frontends '(company-tng-frontend
+                          company-childframe-frontend
+                          company-echo-metadata-frontend))
 
 
 (advice-add 'company-complete-common-or-cycle
             :around
             (lambda (f &rest args)
-              "Give priority to Yasnippet"
-              (unless (and (not (company-explicit-action-p))
-                           (yas-expand))
-                (apply f args))))
+              "Give priority to Yasnippet; Properly submit single candidate"
+              (cond ((and (not (company-explicit-action-p))
+                          (yas-expand)))
+                    ((null (cdr company-candidates))
+                     (company-select-first)
+                     (company-complete))
+                    (t (apply f args)))))
 
 
 ;; Shell commands
