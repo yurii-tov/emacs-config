@@ -1563,16 +1563,12 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (global-company-mode)
 
 
-(setq company-dabbrev-code-modes '(prog-mode conf-mode sgml-mode)
+(setq company-dabbrev-code-modes t
       company-dabbrev-code-completion-styles t
       company-dabbrev-code-everywhere t
-      company-dabbrev-downcase nil
-      company-dabbrev-ignore-case nil
       company-require-match nil
       company-selection-default nil
-      company-backends '(company-capf
-                         company-dabbrev-code
-                         company-dabbrev)
+      company-backends '(company-capf company-dabbrev-code)
       company-frontends '(company-tng-frontend
                           company-childframe-frontend
                           company-echo-metadata-frontend))
