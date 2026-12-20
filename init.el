@@ -1575,6 +1575,15 @@ Optionally, formats the buffer with COMMAND (if provided)"
                          company-dabbrev))
 
 
+(advice-add 'company-complete-common-or-cycle
+            :around
+            (lambda (f &rest args)
+              "Give priority to Yasnippet"
+              (unless (and (not (company-explicit-action-p))
+                           (yas-expand))
+                (apply f args))))
+
+
 ;; Shell commands
 ;; ==============
 
