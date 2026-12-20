@@ -1568,13 +1568,14 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-dabbrev-code-everywhere t
       company-require-match nil
       company-selection-default nil
+      company-active-map company-tng-map
       company-backends '(company-capf company-dabbrev-code)
       company-frontends '(company-tng-frontend
                           company-childframe-frontend
                           company-echo-metadata-frontend))
 
 
-(advice-add 'company-complete-common-or-cycle
+(advice-add 'company-select-next
             :around
             (lambda (f &rest args)
               "Give priority to Yasnippet; Properly submit single candidate"
