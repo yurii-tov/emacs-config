@@ -1557,6 +1557,9 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (yas-global-mode 1)
 
 
+(keymap-set yas-keymap "<return>" 'yas-next-field-or-maybe-expand)
+
+
 ;; Company
 
 
