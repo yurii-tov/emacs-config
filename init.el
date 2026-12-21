@@ -1568,7 +1568,6 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-dabbrev-code-everywhere t
       company-require-match nil
       company-selection-default nil
-      company-active-map company-tng-map
       company-backends '(company-capf company-dabbrev-code)
       company-frontends '(company-tng-frontend
                           company-childframe-frontend
@@ -1585,6 +1584,10 @@ Optionally, formats the buffer with COMMAND (if provided)"
                      (company-select-first)
                      (company-complete))
                     (t (apply f args)))))
+
+
+(with-eval-after-load 'company-tng
+  (setq company-active-map company-tng-map))
 
 
 ;; Shell commands
