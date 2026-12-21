@@ -1687,7 +1687,8 @@ Optionally, formats the buffer with COMMAND (if provided)"
 ")
 
 
-(add-hook 'comint-output-filter-functions 'comint-truncate-buffer)
+(dolist (x '(comint-truncate-buffer comint-osc-process-output))
+  (add-hook 'comint-output-filter-functions x))
 
 
 ;; History
