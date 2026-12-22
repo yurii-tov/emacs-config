@@ -1573,7 +1573,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-selection-default nil
       company-backends '(company-capf company-dabbrev-code)
       company-frontends '(company-tng-frontend
-                          company-childframe-frontend
+                          company-pseudo-tooltip-frontend
                           company-echo-metadata-frontend))
 
 
