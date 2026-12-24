@@ -2530,16 +2530,14 @@ Example input:
 
 
 (defun vc-refresh-headers ()
-  (ewoc-set-hf vc-ewoc (vc-dir-headers vc-dir-backend default-directory) ""))
+  (when vc-ewoc
+    (ewoc-set-hf vc-ewoc
+                 (vc-dir-headers vc-dir-backend
+                                 default-directory)
+                 "")))
 
 
-(advice-add 'log-edit-done
-            :after
-            (lambda ()
-              "Refresh VC headers"
-              (when (member vc-parent-buffer vc-dir-buffers)
-                (with-current-buffer vc-parent-buffer
-                  (vc-refresh-headers)))))
+(advice-add 'log-edit-done :after #'vc-refresh-headers)
 
 
 (advice-add 'vc-git--pushpull
@@ -2556,8 +2554,7 @@ Example input:
                          string-trim-right))
               (shell-command
                (concat "git " (string-join (cons command extra-args) " ")))
-              (when (eq major-mode 'vc-dir-mode)
-                (vc-refresh-headers))))
+              (vc-refresh-headers)))
 
 
 (defun vc-reset (&optional param action commit-p)
