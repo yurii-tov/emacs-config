@@ -1571,7 +1571,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
       company-dabbrev-code-everywhere t
       company-require-match nil
       company-selection-default nil
-      company-backends '(company-capf company-dabbrev-code)
+      company-backends '(company-capf company-files company-dabbrev-code)
       company-frontends '(company-tng-frontend
                           company-pseudo-tooltip-frontend
                           company-echo-metadata-frontend))
