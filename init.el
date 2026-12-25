@@ -1912,8 +1912,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
 (dolist (x '(sh-mode-hook shell-mode-hook))
   (add-hook x (lambda ()
                 (setq-local completion-at-point-functions
-                            '(shell-environment-variable-completion
-                              comint-filename-completion)))))
+                            '(shell-environment-variable-completion t)))))
 
 ;; ===
 ;; SSH
