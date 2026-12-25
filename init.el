@@ -1530,6 +1530,9 @@ Optionally, formats the buffer with COMMAND (if provided)"
       completion-auto-select t)
 
 
+(add-hook 'completion-at-point-functions 'comint-filename-completion t)
+
+
 ;; Hippie-expand
 
 
