@@ -2533,7 +2533,7 @@ Example input:
 
 
 (defun vc-refresh-headers ()
-  (when vc-ewoc
+  (when (eq major-mode 'vc-dir-mode)
     (ewoc-set-hf vc-ewoc
                  (vc-dir-headers vc-dir-backend
                                  default-directory)
