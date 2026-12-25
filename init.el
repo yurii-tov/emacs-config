@@ -1899,18 +1899,10 @@ Optionally, formats the buffer with COMMAND (if provided)"
 ;; Completion
 
 
-(add-hook 'sh-mode-hook
-          (lambda ()
-            (setq-local
-             company-backends '((company-capf company-dabbrev-code :separate))
-             company-transformers '(delete-consecutive-dups))))
-
-
 (dolist (x '(sh-mode-hook shell-mode-hook))
   (add-hook x (lambda ()
                 (setq-local completion-at-point-functions
-                            '(shell-environment-variable-completion
-                              comint-filename-completion)))))
+                            '(shell-environment-variable-completion)))))
 
 ;; ===
 ;; SSH
