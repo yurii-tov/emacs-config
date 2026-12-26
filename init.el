@@ -1832,9 +1832,13 @@ Optionally, formats the buffer with COMMAND (if provided)"
                         nil t))))
 
 
-(dolist (x '(comint-filename-completion
-             shell-command-completion))
-  (advice-add x :override #'ignore))
+(advice-add 'comint-filename-completion :override #'ignore)
+
+
+(dolist (x '(sh-mode-hook shell-mode-hook))
+  (add-hook x (lambda ()
+                (setq-local completion-at-point-functions
+                            '(shell-environment-variable-completion)))))
 
 
 ;; Elevation of privilege
