@@ -1530,12 +1530,6 @@ Optionally, formats the buffer with COMMAND (if provided)"
       completion-auto-select t)
 
 
-(dolist (x '(comint-filename-completion
-             shell-command-completion
-             pcomplete-completions-at-point))
-  (advice-add x :override #'ignore))
-
-
 ;; Hippie-expand
 
 
@@ -1863,6 +1857,11 @@ Optionally, formats the buffer with COMMAND (if provided)"
                                         (sit-for 0.5)
                                         (shell (current-buffer))))))
                         nil t))))
+
+
+(dolist (x '(comint-filename-completion
+             shell-command-completion))
+  (advice-add x :override #'ignore))
 
 
 ;; Elevation of privilege
