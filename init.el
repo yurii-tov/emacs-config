@@ -997,29 +997,6 @@
 (setq find-ls-option '("-exec ls -ldh {} +" . "-ldh"))
 
 
-(defun find-dired-setup-buffer (f &rest args)
-  (let* ((buffer-name (thread-first (car args)
-                                    directory-file-name
-                                    file-name-base))
-         (buffer (get-buffer buffer-name)))
-    (when (and buffer
-               (file-equal-p (with-current-buffer buffer
-                               default-directory)
-                             (car args))
-               (eq (with-current-buffer buffer major-mode)
-                   'dired-mode))
-      (kill-buffer buffer))
-    (apply f args)
-    (set (make-local-variable 'revert-buffer-function)
-         `(lambda (ignore-auto noconfirm)
-            (kill-buffer (current-buffer))
-            (apply #'find-dired ',args)))
-    (rename-buffer buffer-name t)))
-
-
-(advice-add 'find-dired :around #'find-dired-setup-buffer)
-
-
 (advice-add 'find-dired
             :around
             (lambda (f &rest args)
