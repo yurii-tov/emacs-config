@@ -431,9 +431,6 @@
 ;; ==========
 
 
-(setq max-mini-window-height 12)
-
-
 (fido-vertical-mode)
 
 
@@ -674,8 +671,7 @@
       ido-grid-mode-first-line '(" " ido-grid-mode-count)
       ido-grid-mode-keys '(up down left right)
       ido-auto-merge-work-directories-length -1
-      ido-grid-mode-max-rows 10
-      ido-grid-mode-min-rows 5
+      ido-grid-mode-max-rows 100
       ido-report-no-match nil)
 
 
