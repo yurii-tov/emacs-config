@@ -1530,6 +1530,12 @@ Optionally, formats the buffer with COMMAND (if provided)"
       completion-auto-select t)
 
 
+(dolist (x '(comint-filename-completion
+             shell-command-completion
+             pcomplete-completions-at-point))
+  (advice-add x :override #'ignore))
+
+
 ;; Hippie-expand
 
 
@@ -1895,14 +1901,6 @@ Optionally, formats the buffer with COMMAND (if provided)"
                                (list (point-min) (point-max))))
                 (apply f args))))
 
-
-;; Completion
-
-
-(dolist (x '(sh-mode-hook shell-mode-hook))
-  (add-hook x (lambda ()
-                (setq-local completion-at-point-functions
-                            '(shell-environment-variable-completion)))))
 
 ;; ===
 ;; SSH
