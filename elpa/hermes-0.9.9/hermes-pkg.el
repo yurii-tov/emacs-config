@@ -1,2 +1,3 @@
 ;; Generated package description from hermes.el  -*- mode: lisp-data; no-byte-compile: t; lexical-binding:t -*-
+;; This info may be irrelevant) I frequently just drop new files here, without metadata update
 (define-package "hermes" "0.9.9" "Emacs frontend for Hermes Agent" '((emacs "29.1") (keymap-popup "0.4.0") (websocket "1.15") (markdown-mode "2.6")) :commit "3e6bee2d5ebdc5fdf6367f27d52776977f1fe886" :authors '(("Thanos Apollo" . "public@thanosapollo.org")) :maintainer '("Yurii Tovarnov" . "jurystepanovich@gmail.com") :keywords '("tools" "convenience") :url "https://github.com/yurii-tov/emacs-hermes")
