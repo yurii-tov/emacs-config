@@ -2495,7 +2495,7 @@ Example input:
             #'update-vc-git-dir-extra-headers)
 
 
-(defun vc-refresh-headers ()
+(defun vc-refresh-headers (&rest _)
   (when (eq major-mode 'vc-dir-mode)
     (ewoc-set-hf vc-ewoc
                  (vc-dir-headers vc-dir-backend
@@ -2503,7 +2503,8 @@ Example input:
                  "")))
 
 
-(advice-add 'log-edit-done :after #'vc-refresh-headers)
+(dolist (x '(vc-pull vc-push log-edit-done))
+  (advice-add x :after #'vc-refresh-headers))
 
 
 (advice-add 'vc-git--pushpull
@@ -2519,8 +2520,7 @@ Example input:
                          shell-command-to-string
                          string-trim-right))
               (shell-command
-               (concat "git " (string-join (cons command extra-args) " ")))
-              (vc-refresh-headers)))
+               (concat "git " (string-join (cons command extra-args) " ")))))
 
 
 (defun vc-reset (&optional param action commit-p)
