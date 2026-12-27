@@ -152,6 +152,20 @@
                    hit)))
        (or (hermes-transport--get result 'results) '()))))
 
+(defun hermes-sessions--merge-live-and-stored (live stored)
+  "Return a result combining LIVE and STORED `session.list' results.
+LIVE rows come first and keep their live fields; each STORED row whose
+durable id is not already present follows in gateway order."
+  (let ((seen (make-hash-table :test #'equal))
+        (sessions nil))
+    (dolist (result (list live stored))
+      (dolist (session (hermes-transport--get result 'sessions))
+        (let ((id (hermes-sessions--id session)))
+          (unless (or (string-empty-p id) (gethash id seen))
+            (puthash id t seen)
+            (push session sessions)))))
+    (list (cons 'sessions (nreverse sessions)) (cons 'scope "live+stored"))))
+
 (defun hermes-sessions--result-rows (result)
   "Return `tabulated-list' entries for a session list or search RESULT."
   (hermes-sessions--rows (hermes-sessions--result-sessions result)))
@@ -261,7 +275,9 @@ BODY and QUERY extend the request.  Fence session edits with a fresh snapshot."
          (total . ,(hermes-transport--get result 'total)))))))
 
 (defun hermes-sessions--fetch (client)
-  "Return current session browser result through CLIENT."
+  "Return current session browser result through CLIENT.
+The default listing combines the gateway live feed with its stored
+sessions; a refused stored listing degrades to the live feed alone."
   (cond
    (hermes-sessions--catalogue-profile (hermes-sessions--catalogue client))
    (hermes-sessions--search-query
@@ -277,8 +293,19 @@ BODY and QUERY extend the request.  Fence session edits with a fresh snapshot."
      `((profile . "all") (limit . 100)
        (archived . ,hermes-sessions--archived-filter))))
    (t
-    (hermes-dashboard-transport-call-fn
-     #'hermes-dashboard-transport-session-list client))))
+    (hermes--promise-then
+     (hermes--promise-all
+      (list
+       (hermes-dashboard-transport-call-fn
+        #'hermes-dashboard-transport-session-list client)
+       (hermes--promise-catch
+        (hermes-dashboard-transport-call-fn
+         #'hermes-dashboard-transport-session-list client
+         :scope "stored")
+        (lambda (_reason) nil))))
+     (lambda (results)
+       (hermes-sessions--merge-live-and-stored
+        (car results) (cadr results)))))))
 
 (defun hermes-sessions--scope-description ()
   "Return the active query scope from this session browser."
@@ -783,6 +810,13 @@ INSTANCE is inherited from the session browser when provided."
   (and (stringp message)
        (string-match-p "session not found" (downcase message))))
 
+(defun hermes-sessions--method-unsupported-message-p (message)
+  "Return non-nil when MESSAGE refuses a method the backend does not serve.
+Both Hermes dispatch routes answer JSON-RPC -32601 for such a method, so the
+code property decides; the text is never parsed."
+  (and (stringp message) (> (length message) 0)
+       (eql (get-text-property 0 'hermes-rpc-code message) -32601)))
+
 (defun hermes-sessions--session-with-result (session result)
   "Return SESSION annotated with live ids from RESULT."
   (let ((live-id (hermes-transport--display-field result 'session_id)))
@@ -992,8 +1026,10 @@ only its id, so an unlisted session can still be resumed."
 
 (defun hermes-sessions--set-title-promise (client session-id title profile)
   "Return a promise setting SESSION-ID's TITLE on CLIENT.
-PROFILE targets another profile through REST.  When older gateways cannot find
-a default-profile live session, update its durable record without attaching it."
+PROFILE targets another profile through REST.  When the backend cannot serve
+`session.title' -- an older gateway that cannot find the default profile's
+live session, or the Hermes 1.0 gateway, which does not serve the method --
+update its durable record through REST without attaching it."
   (let ((guard hermes-dashboard-transport--api-dispatch-guard))
     (if profile
         (hermes-sessions--rest
@@ -1004,13 +1040,56 @@ a default-profile live session, update its durable record without attaching it."
         #'hermes-dashboard-transport-session-title
         client :session-id session-id :title title)
        (lambda (message)
-         (if (hermes-sessions--session-not-found-message-p message)
+         (if (or (hermes-sessions--session-not-found-message-p message)
+                 (hermes-sessions--method-unsupported-message-p message))
              (let ((hermes-dashboard-transport--api-dispatch-guard guard))
                (hermes-sessions--rest
                 client "PATCH"
                 (concat "/api/sessions/" (url-hexify-string session-id))
                 `((title . ,title))))
            (hermes--promise-rejected message)))))))
+
+(defun hermes-sessions--title-promise (client session-id)
+  "Return a promise of SESSION-ID's stored title record on CLIENT.
+`session.title' without a title answers it on dashboards that serve that
+method; the Hermes 1.0 gateway does not, and `session.info' carries the
+stored `title' instead.  Both results expose it as `title'."
+  (hermes--promise-catch
+   (hermes-dashboard-transport-call-fn
+    #'hermes-dashboard-transport-session-title-fetch
+    client :session-id session-id)
+   (lambda (message)
+     (if (hermes-sessions--method-unsupported-message-p message)
+         (hermes-dashboard-transport-call-fn
+          #'hermes-dashboard-transport-session-info
+          client :session-id session-id)
+       (hermes--promise-rejected message)))))
+
+(defun hermes-sessions--push-chat-title
+    (client session-id title resolve reject)
+  "Set SESSION-ID's TITLE on CLIENT; RESOLVE and REJECT receive the outcome.
+The chat facade calls this through
+`hermes-chat--set-session-title-function'."
+  (hermes--promise-then
+   (hermes-sessions--set-title-promise client session-id title nil)
+   resolve reject))
+
+(defun hermes-sessions--fetch-chat-title (client session-id resolve)
+  "Read SESSION-ID's title on CLIENT; RESOLVE receives the record.
+A background title read never surfaces its failure, so rejections are dropped.
+The chat facade calls this through
+`hermes-chat--fetch-session-title-function'."
+  (hermes--promise-then
+   (hermes-sessions--title-promise client session-id)
+   resolve
+   #'ignore))
+
+;; The chat facade pushes and reads titles through this registry rather than
+;; requiring the REST fallbacks above, which live in this downstream file.
+(setq hermes-chat--set-session-title-function
+      #'hermes-sessions--push-chat-title
+      hermes-chat--fetch-session-title-function
+      #'hermes-sessions--fetch-chat-title)
 
 (defun hermes-sessions--session-with-title (session title)
   "Return SESSION with TITLE shadowing its previous title field."

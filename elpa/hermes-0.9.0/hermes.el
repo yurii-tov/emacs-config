@@ -5,7 +5,7 @@
 ;; Author: Thanos Apollo <public@thanosapollo.org>
 ;; Maintainer: Yurii Tovarnov <jurystepanovich@gmail.com>
 ;; Assisted-by: Hermes:MoA
-;; Version: 0.9.6
+;; Version: 0.9.8
 ;; URL: https://github.com/yurii-tov/emacs-hermes
 ;; Keywords: tools, convenience
 ;; Package-Requires: ((emacs "29.1") (keymap-popup "0.4.0") (websocket "1.15") (markdown-mode "2.6"))
@@ -235,8 +235,6 @@ Set by `hermes-dashboard--check-auth' to surface a provider-onboarding card.")
   :group "Navigate"
   "n" ("Next" hermes-dashboard-next :stay-open t)
   "p" ("Previous" hermes-dashboard-previous :stay-open t)
-  "TAB" ("Next" hermes-dashboard-next :stay-open t)
-  "S-TAB" ("Previous" hermes-dashboard-previous :stay-open t)
   "RET" ("Open" hermes-dashboard-open)
   :group "Chats"
   "c" ("New chat" hermes-chat)
@@ -255,9 +253,6 @@ Set by `hermes-dashboard--check-auth' to surface a provider-onboarding card.")
   :group "View"
   "g" ("Refresh" hermes-dashboard-refresh :stay-open t)
   "?" ("Help" hermes-dashboard-popup))
-
-;; Toolkits and terminals deliver shift-TAB as `backtab', not `S-tab'.
-(keymap-set hermes-dashboard-mode-map "<backtab>" #'hermes-dashboard-previous)
 
 (dolist (command '(hermes-dashboard-mode-map-popup
                   hermes-dashboard-mode-map--enter-hermes-dash-chat-map
