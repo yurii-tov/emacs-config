@@ -122,7 +122,12 @@ No prompt is sent, remote rollback is not attempted, and context can change.
 
 ;;; Generated autoloads from hermes-chat-buffer.el
 
-(register-definition-prefixes "hermes-chat-buffer" '("hermes-chat-"))
+(register-definition-prefixes "hermes-chat-buffer" '("hermes-"))
+
+
+;;; Generated autoloads from hermes-chat-cards.el
+
+(register-definition-prefixes "hermes-chat-cards" '("hermes-chat-"))
 
 
 ;;; Generated autoloads from hermes-chat-dashboard.el
@@ -141,6 +146,11 @@ without file-name handlers or home-directory abbreviation.
 ;;; Generated autoloads from hermes-chat-draft.el
 
 (register-definition-prefixes "hermes-chat-draft" '("hermes-chat-draft--"))
+
+
+;;; Generated autoloads from hermes-chat-failure.el
+
+(register-definition-prefixes "hermes-chat-failure" '("hermes-chat-"))
 
 
 ;;; Generated autoloads from hermes-chat-format.el
@@ -199,6 +209,11 @@ Select and invoke a primary Hermes command." t)
 (autoload 'hermes-config "hermes-config" "\
 Open the schema-driven Hermes configuration browser." t)
 (register-definition-prefixes "hermes-config" '("hermes-config-"))
+
+
+;;; Generated autoloads from hermes-connectors.el
+
+(register-definition-prefixes "hermes-connectors" '("hermes-connectors-"))
 
 
 ;;; Generated autoloads from hermes-context.el
@@ -519,6 +534,13 @@ Browse checkpoints for the current chat, or choose a same-instance chat." t)
 (register-definition-prefixes "hermes-rollback" '("hermes-rollback-"))
 
 
+;;; Generated autoloads from hermes-session-control.el
+
+(autoload 'hermes-session-control "hermes-session-control" "\
+Show the goal, loop and heartbeat of this chat's session." '(hermes-chat-mode))
+(register-definition-prefixes "hermes-session-control" '("hermes-session-control-"))
+
+
 ;;; Generated autoloads from hermes-session-title.el
 
 (register-definition-prefixes "hermes-session-title" '("hermes-session-title-"))
@@ -548,8 +570,7 @@ Browse the passive Skill Hub for PROFILE on the owning backend.
 
  (autoload 'hermes-list-subagents "hermes-subagents" nil t)
 (autoload 'hermes-chat-workers-label "hermes-subagents" "\
-Return a local Workers count for the invoking chat or its exact work view.
-Count only observed running delegates.  Qualify stale or incomplete evidence.")
+Return a Workers count for the invoking chat or its exact work view.")
 (autoload 'hermes-chat-work "hermes-subagents" "\
 Browse this chat's observed work without acquiring another client." '(hermes-chat-mode hermes-work-mode))
 (register-definition-prefixes "hermes-subagents" '("hermes-"))
