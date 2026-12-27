@@ -2539,13 +2539,14 @@ Example input:
                           (remove nil (list "reset" ,param ,revision)))
                    (when ,commit-p
                      (vc-git-checkin
-                      nil (string-trim (buffer-substring 10 (point-max))))
+                      (list default-directory)
+                      (string-trim (buffer-substring 10 (point-max))))
                      (kill-buffer)
-                     (set-window-configuration ,w)))))
+                     (set-window-configuration ,w))
+                   (vc-dir-refresh))))
     (if commit-p
         (log-edit reset t nil "*commit*" 'vc-git-log-edit-mode)
-      (funcall reset)
-      (vc-dir-refresh))))
+      (funcall reset))))
 
 
 (defun vc-delete-branch (branch)
