@@ -2456,7 +2456,8 @@ Example input:
 (add-to-list 'savehist-additional-variables 'log-edit-comment-ring)
 
 
-(setq vc-display-status 'no-backend)
+(setq vc-display-status 'no-backend
+      vc-dir-show-outgoing-count nil)
 
 
 (advice-add 'vc-mode-line-state
