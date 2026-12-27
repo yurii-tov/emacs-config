@@ -235,6 +235,8 @@ Set by `hermes-dashboard--check-auth' to surface a provider-onboarding card.")
   :group "Navigate"
   "n" ("Next" hermes-dashboard-next :stay-open t)
   "p" ("Previous" hermes-dashboard-previous :stay-open t)
+  "TAB" ("Next" hermes-dashboard-next :stay-open t)
+  "S-TAB" ("Previous" hermes-dashboard-previous :stay-open t)
   "RET" ("Open" hermes-dashboard-open)
   :group "Chats"
   "c" ("New chat" hermes-chat)
@@ -253,6 +255,9 @@ Set by `hermes-dashboard--check-auth' to surface a provider-onboarding card.")
   :group "View"
   "g" ("Refresh" hermes-dashboard-refresh :stay-open t)
   "?" ("Help" hermes-dashboard-popup))
+
+;; Toolkits and terminals deliver shift-TAB as `backtab', not `S-tab'.
+(keymap-set hermes-dashboard-mode-map "<backtab>" #'hermes-dashboard-previous)
 
 (dolist (command '(hermes-dashboard-mode-map-popup
                   hermes-dashboard-mode-map--enter-hermes-dash-chat-map
@@ -678,6 +683,17 @@ dashboard URL, so it re-fetches automatically after the configured URL changes."
                 hermes-dashboard--ewoc))
     (nreverse ids)))
 
+(defun hermes-dashboard--first-chat-node ()
+  "Return the first chat card node of the dashboard, or nil if there is none."
+  (when hermes-dashboard--ewoc
+    (let ((node (ewoc-nth hermes-dashboard--ewoc 0))
+          found)
+      (while (and node (not found))
+        (when (eq (plist-get (ewoc-data node) :kind) 'chat)
+          (setq found node))
+        (setq node (ewoc-next hermes-dashboard--ewoc node)))
+      found)))
+
 (defun hermes-dashboard--clear-ewoc ()
   "Remove all nodes from the current dashboard EWOC."
   (when hermes-dashboard--ewoc
@@ -1032,7 +1048,9 @@ Durable Hermes sessions and backend data are preserved."
       (hermes-dashboard--warm-profile-cache))
     (pop-to-buffer-same-window buffer)
     (with-current-buffer buffer
-      (goto-char (point-min)))))
+      (if-let* ((node (hermes-dashboard--first-chat-node)))
+          (ewoc-goto-node hermes-dashboard--ewoc node)
+        (goto-char (point-max))))))
 
 (provide 'hermes)
 ;;; hermes.el ends here
