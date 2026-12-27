@@ -2181,8 +2181,7 @@ The tunnel reconnects every 5 seconds if dropped, and exits on success."
       gptel-prompt-prefix-alist '((org-mode . "* "))
       gptel-track-media t
       gptel-include-reasoning nil
-      gptel-expert-commands t
-      hermes-dashboard-transport-start-mode 'remote)
+      gptel-expert-commands t)
 
 
 ;; Statistics / combinatorics
