@@ -401,10 +401,9 @@
                          (format "%s " (propertize
                                         (symbol-name buffer-file-coding-system)
                                         'face '(:slant italic)))))
-                (:eval (let ((ro buffer-read-only)
-                             (m (and (buffer-file-name) (buffer-modified-p))))
-                         (cond ((and m ro) "🔏 ")
-                               (ro "🔒 ")
+                (:eval (let ((m (and buffer-file-name (buffer-modified-p))))
+                         (cond ((and m buffer-read-only) "🔏 ")
+                               (buffer-read-only "🔒 ")
                                (m "✒ ")
                                (t ""))))
                 (:eval (if (get-buffer-process (current-buffer))
