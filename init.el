@@ -2935,9 +2935,9 @@ Example input:
 ;; ==========
 
 
-(setq sql-connection-alist '((sqlilte (sql-product 'sqlite))
-                             (sqlilte-in-memory (sql-product 'sqlite)
-                                                (sql-database ""))
+(setq sql-connection-alist '((sqlite (sql-product 'sqlite))
+                             (sqlite-in-memory (sql-product 'sqlite)
+                                               (sql-database ""))
                              (firebird (sql-product 'interbase)
                                        (sql-user "sysdba")
                                        (sql-password "masterkey"))))
