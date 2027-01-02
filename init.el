@@ -981,7 +981,7 @@
   (interactive)
   (let* ((files (mapcar #'file-relative-name
                         (dired-get-marked-files)))
-         (args (mapcar (lambda (x) (format "'%s'" x)) files)))
+         (args (mapcar #'shell-quote-argument files)))
     (message "Calculating size of %s..."
              (string-join (mapcar (lambda (x)
                                     (propertize x 'face 'bold))
@@ -1425,14 +1425,14 @@ Optionally, formats the buffer with COMMAND (if provided)"
          (beginning-of-line)
          (transpose-lines 1)
          (dotimes (i 2)
-           (previous-line 1)
+           (forward-line -1)
            (beginning-of-line)))
         ((eq direction 'down)
          (end-of-line)
-         (next-line)
+         (forward-line)
          (move-line 'up)
          (end-of-line)
-         (next-line)
+         (forward-line)
          (beginning-of-line))))
 
 
@@ -1482,7 +1482,7 @@ Optionally, formats the buffer with COMMAND (if provided)"
       (beginning-of-line)
       (re-search-backward "[^\s\n]" nil nil)
       (dotimes (i 2) (delete-blank-lines))
-      (next-line)
+      (forward-line)
       (delete-indentation))))
 
 
