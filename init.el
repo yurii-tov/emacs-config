@@ -252,8 +252,7 @@
               (mapc #'disable-theme custom-enabled-themes)))
 
 
-(when window-system
-  (load-theme 'modus-vivendi))
+(load-theme 'modus-vivendi)
 
 
 ;; Clean UI
