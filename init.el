@@ -2624,10 +2624,10 @@ Example input:
 
 
 (advice-add 'compilation-read-command
-            :around
-            (lambda (f &rest args)
+            :filter-args
+            (lambda (args)
               "Don't suggest initial input when reading the command"
-              (apply f (cons nil (cdr args)))))
+              (cons nil (cdr args))))
 
 
 (advice-add 'recompile
