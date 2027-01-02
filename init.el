@@ -403,7 +403,7 @@
                 (:eval (let ((m (and buffer-file-name (buffer-modified-p))))
                          (cond ((and m buffer-read-only) "🔏 ")
                                (buffer-read-only "🔒 ")
-                               (m "✒ "))))
+                               (m "✒  "))))
                 (:eval (when (get-buffer-process (current-buffer))
                          (propertize "• " 'face 'success)))
                 (:eval (propertize "%b" 'face 'mode-line-buffer-id))
