@@ -391,24 +391,21 @@
 
 (setq-default mode-line-format
               '(" "
-                (:eval (if (memq buffer-file-coding-system
-                                 '(utf-8-unix
-                                   prefer-utf-8-unix
-                                   undecided-unix
-                                   mule-utf-8-unix
-                                   no-conversion))
-                           ""
+                (:eval (unless (memq buffer-file-coding-system
+                                     '(utf-8-unix
+                                       prefer-utf-8-unix
+                                       undecided-unix
+                                       mule-utf-8-unix
+                                       no-conversion))
                          (format "%s " (propertize
                                         (symbol-name buffer-file-coding-system)
                                         'face '(:slant italic)))))
                 (:eval (let ((m (and buffer-file-name (buffer-modified-p))))
                          (cond ((and m buffer-read-only) "🔏 ")
                                (buffer-read-only "🔒 ")
-                               (m "✒ ")
-                               (t ""))))
-                (:eval (if (get-buffer-process (current-buffer))
-                           (propertize "• " 'face 'success)
-                         ""))
+                               (m "✒ "))))
+                (:eval (when (get-buffer-process (current-buffer))
+                         (propertize "• " 'face 'success)))
                 (:eval (propertize "%b" 'face 'mode-line-buffer-id))
                 (:eval (propertize " %l:%C" 'face 'fixed-pitch))
                 mode-line-format-right-align
